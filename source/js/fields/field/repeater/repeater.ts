@@ -3,6 +3,7 @@ import RepeaterValueLoader from './load/repeaterValueLoader';
 class Repeater implements RepeaterInterface {
 	private required: boolean = false;
 	private minRows: number = 0;
+	private validateMinRows: number = 0;
 	private maxRows: number = 0;
 
 	constructor(
@@ -17,8 +18,10 @@ class Repeater implements RepeaterInterface {
 
 	public init(conditionBuilder: ConditionBuilderInterface): void {
 		this.required = this.field.hasAttribute('data-js-required');
-		this.minRows = parseInt(this.field.getAttribute('data-js-min-rows') ?? '0');
-		this.maxRows = parseInt(this.field.getAttribute('data-js-max-rows') ?? '100');
+		this.minRows = parseInt(this.field.getAttribute('data-js-min-rows') ?? '0', 10);
+		this.maxRows = parseInt(this.field.getAttribute('data-js-max-rows') ?? '100', 10);
+		const validateMin = parseInt(this.field.getAttribute('data-js-validate-min-rows') ?? '', 10);
+		this.validateMinRows = Number.isNaN(validateMin) ? this.minRows : validateMin;
 		this.repeaterUI.init(this, conditionBuilder);
 		this.conditionsHandler.init(this, conditionBuilder);
 		this.conditionValidator.init(this);
@@ -49,6 +52,31 @@ class Repeater implements RepeaterInterface {
 
 	public getMinRows(): number {
 		return this.minRows;
+	}
+
+	public getValidateMinRows(): number {
+		return this.validateMinRows;
+	}
+
+	public reapplyNestedControlState(): void {
+		for (const row of Object.values(this.repeaterUI.getRows())) {
+			for (const field of Object.values(row)) {
+				if (!field.getConditionsHandler().getIsDisabled()) {
+					continue;
+				}
+
+				const container = field.getFieldContainer();
+				container
+					.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea')
+					.forEach((control) => {
+						if (control.closest('[data-js-field]') !== container) {
+							return;
+						}
+						delete control.dataset.repeaterHiddenDisabled;
+						control.disabled = true;
+					});
+			}
+		}
 	}
 
 	public getMaxRows(): number {

@@ -209,6 +209,7 @@ class FieldBuilder implements FieldBuilderInterface {
 					this.getFieldCondition(field),
 					this.notices,
 					stepId,
+					this.modularityFrontendFormLang,
 				);
 				break;
 			case "wysiwyg":

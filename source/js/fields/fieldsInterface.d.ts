@@ -23,7 +23,9 @@ interface CheckboxInterface extends FieldInterface {
 interface RepeaterInterface extends FieldInterface {
 	getRowCount(): number;
 	getMinRows(): number;
+	getValidateMinRows(): number;
 	getMaxRows(): number;
+	reapplyNestedControlState(): void;
 }
 
 interface RadioInterface extends FieldInterface {

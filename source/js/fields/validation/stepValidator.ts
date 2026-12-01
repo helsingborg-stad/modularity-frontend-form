@@ -30,7 +30,7 @@ class StepValidator implements StepValidatorInterface {
 		}
 
 		const valid = !Object.values(fields)
-			.filter((field) => !field.getConditionsHandler().getIsDisabled())
+			.filter((field) => !this.isHiddenFromValidation(field))
 			.map((field) => field.getValidator().validate())
 			.includes(false);
 
@@ -43,6 +43,24 @@ class StepValidator implements StepValidatorInterface {
 		}
 
 		return valid;
+	}
+
+	private isHiddenFromValidation(field: FieldInterface): boolean {
+		if (field.getConditionsHandler().getIsDisabled()) {
+			return true;
+		}
+
+		const fields = this.builder.getFieldsObject();
+		let node = field.getFieldContainer().parentElement;
+		while (node) {
+			const name = node.getAttribute('data-js-field-name');
+			if (name && fields[name]?.getConditionsHandler().getIsDisabled()) {
+				return true;
+			}
+			node = node.parentElement;
+		}
+
+		return false;
 	}
 }
 

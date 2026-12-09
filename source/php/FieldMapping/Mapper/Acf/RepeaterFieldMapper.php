@@ -42,17 +42,26 @@ class RepeaterFieldMapper implements FieldMapperInterface
 
         $mapped = (new BasicFieldMapper($this->field, $this->lang, 'repeater'))->map();
 
-        if ($mapped['required']) {
-            $this->field['min'] = $this->field['min'] ?: 1;
-            unset($mapped['required']);
+        // `min` still pre-builds rows. `required` only raises the number of rows
+        // that must exist before the step continues, so a hidden required
+        // repeater does not start life with a blank required row.
+        $autoMin = (int) ($this->field['min'] ?: 0);
+        $validateMin = $autoMin;
+        if (!empty($mapped['required']) && $validateMin < 1) {
+            $validateMin = 1;
         }
+        unset($mapped['required']);
 
         $mapped['fields'] = $subfields;
-        $mapped['min']    = $this->field['min'] ?: 0;
-        $mapped['max']    = $this->field['max'] ?: 100;
+        $mapped['min']    = $autoMin;
+        $mapped['max']    = (int) ($this->field['max'] ?: 100);
 
-        $mapped['attributeList']['data-js-min-rows'] = $mapped['min'];
+        $mapped['attributeList']['data-js-min-rows'] = $autoMin;
         $mapped['attributeList']['data-js-max-rows'] = $mapped['max'];
+        $mapped['attributeList']['data-js-validate-min-rows'] = $validateMin;
+        if ($validateMin > 0) {
+            $mapped['attributeList']['data-js-required'] = 'true';
+        }
         $mapped['buttonLabel'] = $this->field['button_label'] ?: $this->lang->newRow;
 
         $mapped['classList'][] = 'mod-frontend-form__repeater';

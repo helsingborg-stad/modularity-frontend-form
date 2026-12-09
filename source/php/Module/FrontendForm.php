@@ -183,6 +183,8 @@ class FrontendForm extends \Modularity\Module
 
             // Error Messages for fields
             'errorRequired'            => $this->wpService->__('This field is required', 'modularity-frontend-form'),
+            'errorRepeaterMinRows'     => $this->wpService->__('Add at least one row.', 'modularity-frontend-form'),
+            'errorRepeaterMinRowsPlural' => $this->wpService->__('Add at least %d rows.', 'modularity-frontend-form'),
             'errorMap'                 => $this->wpService->__('Please choose a place on the map', 'modularity-frontend-form'),
             'errorWysiwyg'             => $this->wpService->__('Please add some content', 'modularity-frontend-form'),
             'errorSelect'              => $this->wpService->__('Please select an option', 'modularity-frontend-form'),

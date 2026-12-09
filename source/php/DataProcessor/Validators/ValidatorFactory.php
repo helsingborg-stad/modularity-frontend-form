@@ -8,6 +8,7 @@ use ModularityFrontendForm\Config\ConfigInterface;
 use ModularityFrontendForm\Config\GetModuleConfigInstanceTrait;
 use ModularityFrontendForm\DataProcessor\Validators\FieldsExistsOnPostType;
 use ModularityFrontendForm\DataProcessor\Validators\FieldValidationWithAcf;
+use ModularityFrontendForm\DataProcessor\Validators\RepeaterMinimumRows;
 use ModularityFrontendForm\Config\ModuleConfigFactoryInterface;
 use ModularityFrontendForm\DataProcessor\Validators\NoFieldsMissing;
 use ModularityFrontendForm\DataProcessor\Validators\FilesIntegrityCheck;
@@ -78,6 +79,7 @@ class ValidatorFactory {
       //Feature toggles
       $useNoFieldMissing                      = true;
       $useFieldValidationWithAcf              = true;
+      $useRepeaterMinimumRows                 = true;
       $usePostTitleExistsInDataWhenRequired   = true;
       $usePostContentExistsInDataWhenRequired = true;
 
@@ -104,6 +106,7 @@ class ValidatorFactory {
           $useFieldsExistsOnPostType              ? new FieldsExistsOnPostType(...$args) : null,
           $useFieldsExists                        ? new FieldsExists(...$args) : null,
           $useFieldValidationWithAcf              ? new FieldValidationWithAcf(...$args) : null,
+          $useRepeaterMinimumRows                 ? new RepeaterMinimumRows(...$args) : null,
           $usePostTitleExistsInDataWhenRequired   ? new PostTitleExistsInDataWhenRequired(...$args) : null,
           $usePostContentExistsInDataWhenRequired ? new PostContentExistsInDataWhenRequired(...$args) : null,
 

@@ -610,6 +610,12 @@ msgstr "Inga rader har lagts till"
 msgid "This field is required"
 msgstr "Detta fält är obligatoriskt"
 
+msgid "Add at least one row."
+msgstr "Lägg till minst en rad."
+
+msgid "Add at least %d rows."
+msgstr "Lägg till minst %d rader."
+
 #: php/Module/FrontendForm.php:190
 msgid "Please choose a place on the map"
 msgstr "Vänligen välj en plats på kartan"

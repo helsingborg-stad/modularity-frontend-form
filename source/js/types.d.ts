@@ -15,6 +15,8 @@ type ModularityFrontendFormLang = {
 	errorMap?: string;
 	errorWysiwyg?: string;
 	errorRequired?: string;
+	errorRepeaterMinRows?: string;
+	errorRepeaterMinRowsPlural?: string;
 
 	loadingSuccessful?: string;
 

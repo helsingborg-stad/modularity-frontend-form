@@ -6,6 +6,7 @@ import RepeaterConditionValidator from './condition/repeaterConditionValidator';
 import RepeaterValueLoader from './load/repeaterValueLoader';
 import Repeater from './repeater';
 import RepeaterUIFactory from './UI/repeaterUIFactory';
+import MinRows from './validation/minRows';
 
 class RepeaterFactory {
 	public static create(
@@ -16,6 +17,7 @@ class RepeaterFactory {
 		unstructuredConditions: any,
 		notices: NoticeInterface,
 		stepId: string,
+		modularityFrontendFormLang: ModularityFrontendFormLang,
 	): FieldInterface {
 		const addRowButton = field.querySelector('[data-js-repeater-add-row]') as HTMLButtonElement;
 		if (!addRowButton) {
@@ -36,7 +38,7 @@ class RepeaterFactory {
 			repeaterUI,
 			new RepeaterConditionValidator(),
 			new RepeaterConditionsHandler(unstructuredConditions),
-			new FieldValidator(new FieldValidatorUIHandler(notices), []),
+			new FieldValidator(new FieldValidatorUIHandler(notices), [new MinRows(modularityFrontendFormLang)]),
 			new RepeaterValueLoader(repeaterUI),
 		);
 	}

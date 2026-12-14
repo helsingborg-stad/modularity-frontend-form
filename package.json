@@ -36,13 +36,10 @@
         "@testing-library/user-event": "^14.6.1",
         "@types/jest": "^29.5.14",
         "@types/jquery": "^3.5.33",
-        "cross-env": "^7.0.3",
-        "import-glob-loader": "^1.1.0",
         "jest-environment-jsdom": "^29.7.0",
         "patch-package": "^8.0.1",
         "sass": "^1.49.7",
         "ts-jest": "^29.3.2",
-        "ts-loader": "^9.5.1",
         "typescript": "^5.5.3"
     },
     "browser": {
@@ -61,5 +58,10 @@
         "@helsingborg-stad/openstreetmap": "0.53.8",
         "vite-config-factory": "^1.0.1"
     },
-    "version": "0.84.38"
+    "version": "0.84.38",
+    "overrides": {
+        "glob": "^14.0.9",
+        "minimatch": "^11.0.13",
+        "terser": "^5.51.3"
+    }
 }

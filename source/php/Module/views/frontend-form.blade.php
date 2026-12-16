@@ -1,3 +1,17 @@
+@if (empty($steps))
+    @if (current_user_can('edit_modules'))
+        @notice([
+            'type' => 'info',
+            'message' => [
+                'title' => __('Frontend Form', 'modularity-frontend-form'),
+                'text' => __('Add a form step to display this form.', 'modularity-frontend-form'),
+            ],
+            'icon' => ['name' => 'info'],
+        ])
+        @endnotice
+    @endif
+    @php return; @endphp
+@endif
 @card([
     'classList' => [
         'mod-frontend-form',

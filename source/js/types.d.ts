@@ -1,6 +1,6 @@
 type ModularityFrontendFormData = {
 	placeSearchApiUrl: string;
-	mapStyle?: string;
+	mapStyle?: import('@helsingborg-stad/openstreetmap').MapStyle;
 	apiRoutes?: array;
 };
 

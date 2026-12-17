@@ -127,11 +127,15 @@ class FrontendForm extends \Modularity\Module
 
         //Language
         $data['lang'] = $this->getLang();
+        $data['lang']->configurationTitle = $this->nameSingular;
+        $data['lang']->configurationMessage = $this->wpService->__('Add a form step to display this form.', 'modularity-frontend-form');
 
         //Disclaimer text
         $data['disclaimerText'] = $this->createDisclaimerText(
             $this->fields
         );
+
+        $data['hasContent'] = !empty($data['steps']);
 
         return $data;
     }

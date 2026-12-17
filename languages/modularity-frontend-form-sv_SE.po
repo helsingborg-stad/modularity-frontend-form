@@ -838,3 +838,6 @@ msgstr "och"
 
 #~ msgid "View on frontend"
 #~ msgstr "Visa på frontend"
+
+msgid "Add a form step to display this form."
+msgstr "Lägg till ett formulärsteg för att visa formuläret."

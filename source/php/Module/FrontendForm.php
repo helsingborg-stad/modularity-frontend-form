@@ -53,6 +53,34 @@ class FrontendForm extends \Modularity\Module
         $this->wpService   = new WpServiceWithTypecastedReturns(new NativeWpService());
         $this->acfService  = new NativeAcfService();
         $this->groupHelper = new GroupHelper($this->acfService, $this->wpService);
+        $this->cacheBust    = new CacheBust();
+
+        //Set module properties
+        $this->nameSingular = $this->wpService->__('Frontend Form', 'modularity-frontend-form');
+        $this->namePlural   = $this->wpService->__('Frontend Forms', 'modularity-frontend-form');
+        $this->description  = $this->wpService->__('Module for creating forms.', 'modularity-frontend-form');
+
+        $this->wpService->addFilter('acf/load_field/name=formStepGroup', function ($field) {
+            if(method_exists($this->wpService, 'getCurrentScreen') === false) {
+                if ($this->wpService->getCurrentScreen()?->id === 'acf-field-group') {
+                    return $field;
+                }
+            }
+            $field['choices'] = $this->groupHelper->getFlatGroups();
+            return $field;
+        });
+
+    }
+
+    /**
+     * Retrieves the form data.
+     *
+     * This method retrieves the form data by checking if the form is empty, protected, or needs a tokenized request.
+     *
+     * @return array The form data.
+     */
+    public function data(): array
+    {
         $this->fields      = (object) $this->getFields();
         $this->config      = ConfigFactory::create($this->wpService, 'modularity-frontend-form', $this->fields->saveToPostType ?? null);
 
@@ -85,35 +113,6 @@ class FrontendForm extends \Modularity\Module
             ]
         );
 
-        $this->cacheBust    = new CacheBust();
-
-        //Set module properties
-        $this->nameSingular = $this->wpService->__('Frontend Form', 'modularity-frontend-form');
-        $this->namePlural   = $this->wpService->__('Frontend Forms', 'modularity-frontend-form');
-        $this->description  = $this->wpService->__('Module for creating forms.', 'modularity-frontend-form');
-
-        $this->wpService->addFilter('acf/load_field/name=formStepGroup', function ($field) {
-            if(method_exists($this->wpService, 'getCurrentScreen') === false) {
-                if ($this->wpService->getCurrentScreen()?->id === 'acf-field-group') {
-                    return $field;
-                }
-            }
-            $field['choices'] = $this->groupHelper->getFlatGroups();
-            return $field;
-        });
-
-    }
-
-    /**
-     * Retrieves the form data.
-     *
-     * This method retrieves the form data by checking if the form is empty, protected, or needs a tokenized request.
-     *
-     * @return array The form data.
-     */
-    public function data(): array
-    {
-        //Needs to be called, otherwise a notice will be thrown.
         $data   = [];
 
         //The module id
@@ -128,11 +127,15 @@ class FrontendForm extends \Modularity\Module
 
         //Language
         $data['lang'] = $this->getLang();
+        $data['lang']->configurationTitle = $this->nameSingular;
+        $data['lang']->configurationMessage = $this->wpService->__('Add a form step to display this form.', 'modularity-frontend-form');
 
         //Disclaimer text
         $data['disclaimerText'] = $this->createDisclaimerText(
             $this->fields
         );
+
+        $data['hasContent'] = !empty($data['steps']);
 
         return $data;
     }

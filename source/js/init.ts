@@ -135,6 +135,9 @@ class FormHandler {
 		}
 
 		const steps = StepsFactory.create(this.form.formElementContainer, validator);
+		if (!steps[0]) {
+			return null;
+		}
 
 		const submit = new Submit(
 			this.form,

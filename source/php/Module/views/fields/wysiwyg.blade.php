@@ -13,6 +13,16 @@
             {{ $field['label'] }} {!! !empty($field['attributeList']['data-js-required']) ? '<span class="u-color__text--danger">*</span>' : '' !!}
         @endtypography
     @endif
+    @if (!empty($field['description']))
+        @typography([
+            'element' => 'div',
+            'classList' => [
+                'c-field__description'
+            ],
+        ])
+            {{ $field['description'] }}
+        @endtypography
+    @endif
     @field([
         'type' => 'hidden',
         'attributeList' => [

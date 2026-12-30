@@ -61,7 +61,7 @@
     "version": "0.84.46",
     "overrides": {
         "glob": "^14.0.9",
-        "minimatch": "^11.0.13",
+        "minimatch": "^11.0.31",
         "terser": "^5.51.3"
     }
 }
